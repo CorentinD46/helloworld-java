@@ -28,6 +28,11 @@ jobs:
           key: ${{ runner.os }}-${{ hashFiles('**/pom.xml') }}
       - name: Build maven sans les tests
         run: mvn clean package -DskipTests
+      - name: Upload a Build Artifact
+        uses: actions/upload-artifact@v7.0.2
+        with:
+          name: helloworld-${{ env.DEPLOY_ENV }}
+          path: target/helloworld-1.0-SNAPSHOT.jar
   test:
     name: Run Tests
     needs: build
@@ -49,5 +54,6 @@ jobs:
         run: echo "DEPLOY_ENV = $DEPLOY_ENV"
       - name: Test unitaire
         run: mvn test
+        
 
 
