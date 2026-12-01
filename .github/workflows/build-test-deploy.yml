@@ -30,6 +30,7 @@ jobs:
         run: mvn clean package -DskipTests
   test:
     name: Run Tests
+    needs: build
     runs-on: ubuntu-24.04
     steps:
       - name: Checkout
