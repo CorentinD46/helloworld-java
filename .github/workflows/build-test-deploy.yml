@@ -54,6 +54,20 @@ jobs:
         run: echo "DEPLOY_ENV = $DEPLOY_ENV"
       - name: Test unitaire
         run: mvn test
+  deploy:
+    name: Deploiement app
+    runs-on: ubuntu-24.04
+    needs: [build,test]
+    steps:
+      - name: Récupération de l'artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: helloworld-${{ env.DEPLOY_ENV }}
+          path: ./artifact
+      - name: Simulation du déploiement
+        run: 
+          echo "Déploiement de helloworld vers l'environnement $DEPLOY_ENV"
+          ls -l ./artifact
         
 
 
